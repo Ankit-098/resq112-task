@@ -1,0 +1,4 @@
+import '@testing-library/jest-dom/vitest';
+import { vi } from 'vitest';
+
+vi.mock('maplibre-gl', () => import('./mocks/maplibre-gl'));
