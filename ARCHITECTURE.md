@@ -16,6 +16,7 @@
 - **Never delete closed incidents**: Keep closed incidents in state with their latest `version` so late `incident.updated` events or older snapshots can never resurrect them. Selectors filter closed incidents out of the active queue.
 - **`seq` is only for exact-duplicate detection, never ordering**: Because the server can delay a message by 1.5s while newer messages arrive earlier, `seq` only identifies exact redeliveries (`seenSeqs`); entity freshness is decided exclusively by `version` (incidents) and `updatedAt` (ambulances).
 - **Persist alerts before any network call**: A panic alert must be written to `AsyncStorage` before attempting `POST /alerts`, so killing or crashing the app never loses an alert.
+- **Single-citizen double-tap coalescing**: Each alert carries a stable `citizenId`; repeated taps while an alert is `pending`/`sending` or within the post-delivery cooldown coalesce onto the active alert so panicked double-taps do not create duplicate operator incidents.
 - **Show `"Delivered"` only after a `202`**: Optimistic delivery is forbidden; only a `202` response containing `{ alertId, receivedAt }` transitions an alert to `"Delivered"`.
 
 ## Why `backoff.ts` is mirrored instead of shared via workspaces

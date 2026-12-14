@@ -10,17 +10,11 @@ export interface LiveStatusState {
   setErrorMessage: (message: string | null) => void;
 }
 
-export const useLiveStatusStore = create<LiveStatusState>()(() => ({
+export const useLiveStatusStore = create<LiveStatusState>()((set) => ({
   connectionState: 'connecting',
   lastSyncedAt: null,
   errorMessage: null,
-  setConnectionState: () => {
-    throw new Error('Not implemented');
-  },
-  setLastSyncedAt: () => {
-    throw new Error('Not implemented');
-  },
-  setErrorMessage: () => {
-    throw new Error('Not implemented');
-  },
+  setConnectionState: (connectionState) => set({ connectionState }),
+  setLastSyncedAt: (lastSyncedAt) => set({ lastSyncedAt }),
+  setErrorMessage: (errorMessage) => set({ errorMessage }),
 }));

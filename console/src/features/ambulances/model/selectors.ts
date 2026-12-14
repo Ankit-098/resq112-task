@@ -2,10 +2,12 @@ import type { AmbulancesState, AmbulanceView } from './types';
 
 export const STALE_AMBULANCE_MS = 30_000;
 
-/** TODO: implement selector flagging ambulances stale when nowMs - updatedAt >= STALE_AMBULANCE_MS */
 export function selectAmbulanceViews(
-  _state: AmbulancesState,
-  _nowMs: number,
+  state: AmbulancesState,
+  nowMs: number,
 ): readonly AmbulanceView[] {
-  throw new Error('Not implemented');
+  return Object.values(state.byId).map((ambulance) => ({
+    ...ambulance,
+    isStale: nowMs - ambulance.updatedAt >= STALE_AMBULANCE_MS,
+  }));
 }

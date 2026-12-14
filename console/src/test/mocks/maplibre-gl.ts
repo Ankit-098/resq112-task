@@ -10,6 +10,7 @@ export const mockMapInstance = {
   getLayer: vi.fn(),
   setFilter: vi.fn(),
   flyTo: vi.fn(),
+  easeTo: vi.fn(),
   getCanvas: vi.fn(() => ({ style: { cursor: '' } })),
 };
 

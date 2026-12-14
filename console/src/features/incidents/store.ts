@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { initialIncidentsState } from './model/reducer';
+import { incidentsReducer, initialIncidentsState } from './model/reducer';
 import type { Incident, IncidentsAction, IncidentsState } from './model/types';
 
 export interface IncidentsStore extends IncidentsState {
@@ -8,15 +8,11 @@ export interface IncidentsStore extends IncidentsState {
   upsertIncident: (incident: Incident) => void;
 }
 
-export const useIncidentsStore = create<IncidentsStore>()(() => ({
+export const useIncidentsStore = create<IncidentsStore>()((set) => ({
   ...initialIncidentsState,
-  dispatch: () => {
-    throw new Error('Not implemented');
-  },
-  applySnapshot: () => {
-    throw new Error('Not implemented');
-  },
-  upsertIncident: () => {
-    throw new Error('Not implemented');
-  },
+  dispatch: (action) => set((state) => incidentsReducer(state, action)),
+  applySnapshot: (incidents) =>
+    set((state) => incidentsReducer(state, { type: 'snapshot', incidents })),
+  upsertIncident: (incident) =>
+    set((state) => incidentsReducer(state, { type: 'upsert', incident })),
 }));

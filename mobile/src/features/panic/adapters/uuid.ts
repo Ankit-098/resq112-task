@@ -1,6 +1,13 @@
+import * as ExpoCrypto from 'expo-crypto';
 import type { Id } from '../queue/ports';
 
-/** TODO: implement expo-crypto UUID adapter */
+/**
+ * Generates RFC 4122 UUIDs via `expo-crypto` for client-side idempotency keys.
+ */
 export function createUuidAdapter(): Id {
-  throw new Error('Not implemented');
+  return {
+    nextUuid(): string {
+      return ExpoCrypto.randomUUID();
+    },
+  };
 }

@@ -5,9 +5,7 @@ export interface SelectionState {
   selectIncident: (id: string | null) => void;
 }
 
-export const useSelectionStore = create<SelectionState>()(() => ({
+export const useSelectionStore = create<SelectionState>()((set) => ({
   selectedIncidentId: null,
-  selectIncident: () => {
-    throw new Error('Not implemented');
-  },
+  selectIncident: (id) => set({ selectedIncidentId: id }),
 }));

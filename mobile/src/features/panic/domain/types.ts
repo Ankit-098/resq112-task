@@ -16,6 +16,7 @@ export type AlertDeliveryState = 'pending' | 'sending' | 'delivered';
 
 export interface PanicAlert {
   readonly id: string;
+  readonly citizenId: string;
   readonly createdAt: number;
   readonly location: AlertLocation | null;
   readonly state: AlertDeliveryState;

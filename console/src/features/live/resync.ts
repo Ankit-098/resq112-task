@@ -8,10 +8,23 @@ export interface ResyncPorts {
   readonly applyAmbulancesSnapshot: (ambulances: readonly Ambulance[]) => void;
 }
 
-/** TODO: implement snapshot resync orchestrator for initial load and reconnect */
 export async function resyncSnapshots(
-  _ports: ResyncPorts,
-  _signal: AbortSignal,
+  ports: ResyncPorts,
+  signal: AbortSignal,
 ): Promise<void> {
-  throw new Error('Not implemented');
+  if (signal.aborted) {
+    return;
+  }
+
+  const [incidents, ambulances] = await Promise.all([
+    ports.fetchIncidents(signal),
+    ports.fetchAmbulances(signal),
+  ]);
+
+  if (signal.aborted) {
+    return;
+  }
+
+  ports.applyIncidentsSnapshot(incidents);
+  ports.applyAmbulancesSnapshot(ambulances);
 }

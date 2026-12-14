@@ -6,11 +6,21 @@ export interface BackoffOptions {
   readonly jitterRatio?: number;
 }
 
-/** TODO: implement exponential backoff with jitter */
 export function computeBackoffMs(
-  _attempt: number,
-  _options: BackoffOptions,
-  _random: () => number = Math.random,
+  attempt: number,
+  options: BackoffOptions,
+  random: () => number = Math.random,
 ): number {
-  throw new Error('Not implemented');
+  const safeAttempt = Math.max(0, attempt);
+  const exponential = Math.min(options.maxMs, options.baseMs * 2 ** safeAttempt);
+  const jitterRatio = options.jitterRatio ?? 0.25;
+
+  if (jitterRatio <= 0) {
+    return Math.max(0, Math.round(exponential));
+  }
+
+  // Center random in [-1, 1] so jitter symmetrically spreads retries around the target delay.
+  const offsetFactor = (random() * 2 - 1) * jitterRatio;
+  const jittered = exponential * (1 + offsetFactor);
+  return Math.max(0, Math.round(Math.min(options.maxMs, jittered)));
 }

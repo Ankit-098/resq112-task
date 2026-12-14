@@ -1,9 +1,16 @@
+import { fetchJson, type HttpClient } from '@/shared/lib/http';
+import { logConsoleFlow } from '@/shared/lib/logger';
+import { AmbulanceListSchema } from '../model/schemas';
 import type { Ambulance } from '../model/types';
 
-/** TODO: implement GET /ambulances with Zod validation */
 export async function fetchAmbulances(
-  _apiUrl: string,
-  _signal?: AbortSignal,
+  apiUrl: string,
+  signal?: AbortSignal,
+  client?: HttpClient,
 ): Promise<readonly Ambulance[]> {
-  throw new Error('Not implemented');
+  logConsoleFlow('API', `-> GET ${apiUrl}/ambulances`);
+  const raw = await fetchJson<unknown>(`${apiUrl}/ambulances`, { signal }, client);
+  const parsed = AmbulanceListSchema.parse(raw);
+  logConsoleFlow('API', `<- 200 GET /ambulances (${parsed.length} ambulances)`);
+  return parsed;
 }

@@ -1,6 +1,15 @@
 import type { Incident, IncidentsState } from './types';
 
-/** TODO: implement open incidents selector sorted by priority (P1 first) then oldest createdAt */
-export function selectOpenIncidentQueue(_state: IncidentsState): readonly Incident[] {
-  throw new Error('Not implemented');
+export function selectOpenIncidentQueue(state: IncidentsState): readonly Incident[] {
+  return Object.values(state.byId)
+    .filter((incident) => incident.status !== 'closed')
+    .sort((a, b) => {
+      if (a.priority !== b.priority) {
+        return a.priority - b.priority;
+      }
+      if (a.createdAt !== b.createdAt) {
+        return a.createdAt - b.createdAt;
+      }
+      return a.id.localeCompare(b.id);
+    });
 }

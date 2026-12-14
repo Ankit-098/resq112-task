@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { initialAmbulancesState } from './model/reducer';
+import { ambulancesReducer, initialAmbulancesState } from './model/reducer';
 import type { Ambulance, AmbulancesAction, AmbulancesState } from './model/types';
 
 export interface AmbulancesStore extends AmbulancesState {
@@ -8,15 +8,11 @@ export interface AmbulancesStore extends AmbulancesState {
   upsertPosition: (ambulance: Ambulance) => void;
 }
 
-export const useAmbulancesStore = create<AmbulancesStore>()(() => ({
+export const useAmbulancesStore = create<AmbulancesStore>()((set) => ({
   ...initialAmbulancesState,
-  dispatch: () => {
-    throw new Error('Not implemented');
-  },
-  applySnapshot: () => {
-    throw new Error('Not implemented');
-  },
-  upsertPosition: () => {
-    throw new Error('Not implemented');
-  },
+  dispatch: (action) => set((state) => ambulancesReducer(state, action)),
+  applySnapshot: (ambulances) =>
+    set((state) => ambulancesReducer(state, { type: 'snapshot', ambulances })),
+  upsertPosition: (ambulance) =>
+    set((state) => ambulancesReducer(state, { type: 'position', ambulance })),
 }));

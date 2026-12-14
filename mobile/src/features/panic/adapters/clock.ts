@@ -1,6 +1,12 @@
 import type { Clock } from '../queue/ports';
 
-/** TODO: implement system Clock adapter */
+/**
+ * System clock and timer adapter for production mobile runtime.
+ */
 export function createClockAdapter(): Clock {
-  throw new Error('Not implemented');
+  return {
+    now: () => Date.now(),
+    setTimeout: (fn, ms) => globalThis.setTimeout(fn, ms),
+    clearTimeout: (id) => globalThis.clearTimeout(id),
+  };
 }
